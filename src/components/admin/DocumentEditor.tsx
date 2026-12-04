@@ -934,6 +934,9 @@ export function DocumentEditor({ kind, id }: Props) {
               <div className="text-xs text-muted-foreground">{COMPANY.tagline}</div>
               <div className="mt-1.5 text-xs text-muted-foreground">{COMPANY.address}</div>
               <div className="text-xs font-semibold text-foreground">Tél : {COMPANY.phone}</div>
+              <div className="text-xs font-semibold text-foreground">
+                Matricule Fiscale : <span className="font-mono">{COMPANY.matriculeFiscale}</span>
+              </div>
             </div>
           </div>
           <div className="text-right shrink-0">
@@ -1245,7 +1248,7 @@ export function DocumentEditor({ kind, id }: Props) {
 
         {/* Document Footer */}
         <div className="mt-8 border-t pt-3 text-center text-[10px] sm:text-xs text-muted-foreground">
-          Merci de votre confiance — {COMPANY.name} — {COMPANY.address} — Tél : {COMPANY.phone}
+          Merci de votre confiance — {COMPANY.name} — {COMPANY.address} — Tél : {COMPANY.phone} — MF : {COMPANY.matriculeFiscale}
         </div>
       </div>
 

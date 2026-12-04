@@ -65,7 +65,7 @@ export function WorkshopPrintSheet({
                 Menuiserie Aluminium & Volets Roulants • Spécialiste TPR
               </p>
               <p className="mt-0.5 text-[11px] text-slate-500">
-                Route El Borjin, Ouerdanine, Monastir • Tél : 24 587 206
+                {COMPANY.address} • Tél : {COMPANY.phone} • MF : {COMPANY.matriculeFiscale}
               </p>
             </div>
 

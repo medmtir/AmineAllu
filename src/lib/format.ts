@@ -14,7 +14,8 @@ export const COMPANY = {
   tagline: "Spécialiste Aluminium",
   owner: "Med Amine",
   address: "Route El Borjin, Ouerdanine, Monastir",
-  phone: "24 587 206",
+  phone: "24587206",
+  matriculeFiscale: "1935018Q/A/C/000",
   facebook: "Amine Alu",
   email: "contact@alumedamine.tn",
 };
