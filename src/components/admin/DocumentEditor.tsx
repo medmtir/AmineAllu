@@ -299,43 +299,60 @@ export function DocumentEditor({ kind, id }: Props) {
         });
       };
 
-      // Create an offscreen clone with fixed desktop A4 dimensions (794px width)
+      // Create an offscreen clone sized to the exact A4 printable width (210mm - 2*8mm = 194mm ≈ 733px)
       cloneContainer = document.createElement("div");
       cloneContainer.style.position = "fixed";
       cloneContainer.style.left = "-9999px";
       cloneContainer.style.top = "0";
-      cloneContainer.style.width = "794px";
-      cloneContainer.style.minHeight = "1123px";
+      cloneContainer.style.width = "733px";
       cloneContainer.style.backgroundColor = "#ffffff";
       cloneContainer.style.color = "#000000";
       cloneContainer.style.zIndex = "-1000";
 
       const cloned = element.cloneNode(true) as HTMLElement;
+      cloned.classList.remove("a4-page", "hidden", "mt-6", "rounded-xl", "border", "shadow-card");
+      cloned.classList.add("block");
       cloned.style.display = "block";
       cloned.style.visibility = "visible";
-      cloned.style.width = "794px";
-      cloned.style.maxWidth = "794px";
+      cloned.style.width = "100%";
+      cloned.style.maxWidth = "100%";
+      cloned.style.minHeight = "auto";
       cloned.style.margin = "0";
-      cloned.style.padding = "32px";
+      cloned.style.padding = "0";
+      cloned.style.border = "none";
+      cloned.style.boxShadow = "none";
+      cloned.style.borderRadius = "0";
       cloned.style.boxSizing = "border-box";
       cloned.style.backgroundColor = "#ffffff";
       cloned.style.color = "#000000";
-      cloned.classList.remove("hidden");
-      cloned.classList.add("block");
+
+      // Apply @media print visibility rules to the clone (hide editor controls, show static print text)
+      cloned.querySelectorAll("*").forEach((node) => {
+        const el = node as HTMLElement;
+        if (el.classList.contains("no-print") || el.classList.contains("print:hidden")) {
+          el.style.setProperty("display", "none", "important");
+        } else if (el.classList.contains("print:block")) {
+          el.classList.remove("hidden");
+          el.style.setProperty("display", "block", "important");
+        }
+        if (el.classList.contains("overflow-x-auto")) {
+          el.style.overflow = "visible";
+        }
+      });
 
       cloneContainer.appendChild(cloned);
       document.body.appendChild(cloneContainer);
 
       const opt = {
-        margin: [6, 6, 6, 6],
+        margin: [8, 8, 8, 8] as [number, number, number, number],
         filename: filename,
-        image: { type: "jpeg", quality: 0.98 },
+        image: { type: "jpeg" as const, quality: 0.98 },
         html2canvas: {
           scale: 2,
           useCORS: true,
           logging: false,
           backgroundColor: "#ffffff",
-          windowWidth: 1024,
+          windowWidth: 733,
           onclone: (clonedDoc: Document) => {
             // 1. Monkey-patch getComputedStyle inside the iframe's contentWindow
             const win = clonedDoc.defaultView || window;
@@ -412,7 +429,7 @@ export function DocumentEditor({ kind, id }: Props) {
             });
           },
         },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" as const },
       };
 
       // Generate the PDF blob
@@ -1204,7 +1221,7 @@ export function DocumentEditor({ kind, id }: Props) {
         )}
 
         {/* Notes */}
-        <div className="mt-6 border-t pt-3">
+        <div className={doc.notes ? "mt-6 border-t pt-3" : "no-print mt-6 border-t pt-3"}>
           <Label className="no-print text-xs font-semibold text-muted-foreground">Notes & Conditions</Label>
           <Textarea
             className="no-print mt-1 text-xs"
